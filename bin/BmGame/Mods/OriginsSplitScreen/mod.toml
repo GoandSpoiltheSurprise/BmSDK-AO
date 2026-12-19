@@ -1,0 +1,27 @@
+name = "BmSDK-AO"
+description = "Adds up to four-player local split-screen support for Batman: Arkham Origins"
+
+[options]
+coop_independent_streaming = true # Load full world districts around active secondary players.
+layout_horizontal = false # Whether 2P split screen should prefer a horizontal split
+letterboxing = true # Whether black bars should be added to maintain the original per-player aspect ratio
+auto_place_secondary_players = true # Move newly spawned P2+ pawns beside P1; set false to keep their native PlayerStart spawn.
+experimental_alternate_character_loading = true # P2-P4 use the deferred native LoadPC/DefaultPawnClass route below.
+max_local_players = 4 # P1 plus three local players. Press G once for each additional slot.
+# Each row maps P2, P3, then P4: [ character package, skin suffix ].
+# P2 loads Playable_DeathStroke_SF.upk and Playable_DeathStroke_Std_SF.upk.
+# (Robin from the Community Patch: "Playable_Robin", "Std".)
+players = [
+    [
+        "Playable_DeathStroke",
+        "Std",
+    ],
+    [
+        "Playable_Robin",
+        "Std",
+    ],
+    [
+        "Playable_Joker",
+        "Std",
+    ],
+]

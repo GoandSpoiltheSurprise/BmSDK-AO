@@ -1,0 +1,153 @@
+{
+  "folders": [
+    {
+      "name": "BmSDK (BM2)",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "bin/*.*": true,
+      "bin/Binaries/": true,
+      "bin/Engine/": true,
+      "bin/Setup/": true,
+      "bin/TFCInstallerBackups/": true,
+      "bin/BmGame/Config/": true,
+      "bin/BmGame/CookedPCConsole/": true,
+      "bin/BmGame/Localization/": true,
+      "bin/BmGame/Movies/": true,
+      "bin/BmGame/MoviesStereo/": true,
+      "bin/BmGame/Splash/": true,
+      "**/*/bin/": true,
+      "**/obj/": true,
+      "**/.vs/": true,
+      "**/*proj.user": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/bower_components": true
+    },
+    "dotnet.defaultSolution": "BmSDK.slnx",
+    "C_Cpp.default.compilerPath": "cl.exe",
+    "C_Cpp.default.cppStandard": "c++20",
+    "C_Cpp.default.intelliSenseMode": "windows-msvc-x86",
+    "C_Cpp.default.defines": ["WIN32", "_DEBUG", "_CONSOLE", "BATMAN2"],
+    "files.associations": {
+      "iosfwd": "cpp",
+      "xstring": "cpp",
+      "ostream": "cpp",
+      "iostream": "cpp",
+      "chrono": "cpp",
+      "filesystem": "cpp",
+      "vector": "cpp",
+      "algorithm": "cpp",
+      "atomic": "cpp",
+      "bit": "cpp",
+      "cctype": "cpp",
+      "charconv": "cpp",
+      "clocale": "cpp",
+      "cmath": "cpp",
+      "compare": "cpp",
+      "concepts": "cpp",
+      "cstddef": "cpp",
+      "cstdint": "cpp",
+      "cstdio": "cpp",
+      "cstdlib": "cpp",
+      "cstring": "cpp",
+      "ctime": "cpp",
+      "cwchar": "cpp",
+      "exception": "cpp",
+      "format": "cpp",
+      "forward_list": "cpp",
+      "initializer_list": "cpp",
+      "iomanip": "cpp",
+      "ios": "cpp",
+      "istream": "cpp",
+      "iterator": "cpp",
+      "limits": "cpp",
+      "locale": "cpp",
+      "map": "cpp",
+      "memory": "cpp",
+      "new": "cpp",
+      "optional": "cpp",
+      "ratio": "cpp",
+      "sstream": "cpp",
+      "stdexcept": "cpp",
+      "streambuf": "cpp",
+      "string": "cpp",
+      "system_error": "cpp",
+      "tuple": "cpp",
+      "type_traits": "cpp",
+      "typeinfo": "cpp",
+      "utility": "cpp",
+      "xfacet": "cpp",
+      "xiosbase": "cpp",
+      "xlocale": "cpp",
+      "xlocbuf": "cpp",
+      "xlocinfo": "cpp",
+      "xlocmes": "cpp",
+      "xlocmon": "cpp",
+      "xlocnum": "cpp",
+      "xloctime": "cpp",
+      "xmemory": "cpp",
+      "xtr1common": "cpp",
+      "xtree": "cpp",
+      "xutility": "cpp",
+      "fstream": "cpp"
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Prebuild",
+        "type": "shell",
+        "command": "${workspaceFolder}/Build.ps1",
+        "args": ["Prebuild", "Debug"],
+        "problemMatcher": "$msCompile",
+        "presentation": {"echo": false, "clear": true},
+        "group": {"kind": "build"}
+      },
+      {
+        "label": "Build",
+        "type": "shell",
+        "command": "${workspaceFolder}/Build.ps1",
+        "args": ["Build", "Debug"],
+        "problemMatcher": "$msCompile",
+        "presentation": {"echo": false, "clear": true},
+        "group": {"kind": "build", "isDefault": true}
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Launch",
+        "type": "cppvsdbg",
+        "request": "launch",
+        "preLaunchTask": "Build",
+        "program": "${workspaceFolder}/bin/Binaries/Win32/BatmanAC.exe",
+        "args": ["-nosplash"],
+        "cwd": "${workspaceFolder}/bin/Binaries/Win32/",
+        "logging": {
+          "exceptions": false,
+          "moduleLoad": false
+        }
+      },
+      {
+        "name": "Launch Generator",
+        "type": "cppvsdbg",
+        "request": "launch",
+        "preLaunchTask": "Prebuild",
+        "program": "${workspaceFolder}/bin/Binaries/Win32/BatmanAC.exe",
+        "args": ["-nosplash"],
+        "cwd": "${workspaceFolder}/bin/Binaries/Win32/",
+        "logging": {
+          "exceptions": false,
+          "moduleLoad": false
+        }
+      }
+    ]
+  }
+}
